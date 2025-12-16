@@ -1,0 +1,158 @@
+/* Patients list card */
+.ims-patients-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid var(--ims-primary);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  padding: 12px 16px 16px;
+  box-sizing: border-box;
+}
+
+.ims-patients-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+  padding: 0 8px;
+}
+
+.ims-patients-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.ims-patients-count {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+/* Table wrapper for horizontal scroll on small screens */
+.ims-patients-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Base row style */
+.ims-patients-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 1.4fr 1.4fr 1fr 1.2fr 1fr 0.8fr;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 4px;
+  background: #ffffff;
+  border-bottom: 0.5px solid #d1d5db; /* light grey line */
+  box-sizing: border-box;
+}
+
+/* Header row */
+.ims-patients-row-header {
+  font-weight: 500;
+  color: #374151;
+  background: #f3f4f6;
+}
+
+/* Individual cells */
+.ims-patients-cell {
+  padding: 0 6px;
+  font-size: 13px;
+  color: #111827;
+  font-weight: 100; /* as requested: very light for data rows */
+  word-break: break-word;
+}
+
+/* Override header row font weight */
+.ims-patients-row-header .ims-patients-cell {
+  font-weight: 500;
+}
+
+/* Actions cell */
+.ims-patients-cell-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Empty / message row */
+.ims-patients-empty {
+  grid-column: 1 / -1;
+  padding: 8px 6px;
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 300;
+}
+
+.ims-patients-error {
+  color: #b91c1c;
+}
+
+/* Stage pill */
+.ims-patients-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 400;
+  background: rgba(0, 129, 165, 0.08);
+  color: var(--ims-secondary);
+  text-transform: capitalize;
+}
+
+/* Icon buttons for edit/delete */
+.ims-icon-button {
+  border: none;
+  background: transparent;
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease, transform 0.05s ease;
+}
+
+.ims-icon-button svg {
+  font-size: 16px; /* smaller icons as requested */
+}
+
+/* Edit icon */
+.ims-icon-button-edit svg {
+  color: #2563eb;
+}
+
+.ims-icon-button-edit:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+
+/* Delete icon */
+.ims-icon-button-delete svg {
+  color: #b91c1c;
+}
+
+.ims-icon-button-delete:hover {
+  background: rgba(185, 28, 28, 0.08);
+}
+
+.ims-icon-button:active {
+  transform: translateY(1px);
+}
+
+/* Responsive: on smaller screens, give more room & allow horizontal scroll */
+@media (max-width: 768px) {
+  .ims-patients-row,
+  .ims-patients-row-header {
+    min-width: 900px; /* forces horizontal scroll instead of squashing */
+  }
+}
+.ims-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}

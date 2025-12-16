@@ -1,0 +1,470 @@
+:root {
+  --ims-primary: #d9d9d9; /* light grey */
+  --ims-secondary: #0081a5; /* blue/teal */
+}
+
+/* Layout root */
+.ims-dashboard {
+  min-height: 100vh;
+  width: 100vw;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.ims-header {
+  height: 72px;
+  width: 100%;
+  background-color: var(--ims-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.ims-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ims-header-logo {
+  height: 44px;
+  width: 44px;
+  object-fit: contain;
+}
+
+.ims-header-title {
+  font-size: 32px;
+  font-weight: 50;
+  letter-spacing: 0.04em;
+}
+
+/* Avatar + dropdown wrapper */
+.ims-avatar-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Avatar button */
+.ims-avatar-btn {
+  height: 40px;
+  width: 40px;
+  border-radius: 999px;
+  border: 1px solid #ffffff;
+  background-color: var(--ims-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+}
+
+.ims-avatar-btn:hover {
+  background-color: #006c8a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.ims-avatar-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.ims-avatar-initial {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Dropdown panel */
+.ims-avatar-menu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  margin-top: 8px;
+  min-width: 160px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  padding: 6px 0;
+  z-index: 20;
+  border: 1px solid var(--ims-primary);
+}
+
+/* Menu items */
+.ims-avatar-menu-item {
+  width: 100%;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ims-avatar-menu-item:hover {
+  background: var(--ims-primary);
+}
+
+/* Icon inside menu */
+.ims-avatar-menu-icon {
+  font-size: 16px;
+}
+
+/* Danger item (logout) */
+.ims-avatar-menu-item-danger {
+  color: #b91c1c;
+}
+
+/* Strip under the header */
+.ims-page-strip {
+  width: 100%;
+  border-bottom: 0.5px solid gray;
+  background-color: #d9d9d9;
+  padding: 12px 24px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+/* "Dashboard" text */
+.ims-page-strip-title {
+  font-size: 32px;
+  color: gray;
+  margin: 0;
+  font-weight: 100;
+}
+
+/* Vertical bar | */
+.ims-page-strip-divider {
+  font-size: 32px;
+  color: gray;
+  font-weight: 100;
+}
+
+/* Breadcrumb container */
+.ims-page-strip-breadcrumb {
+  margin-top: 4px;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* Base clickable breadcrumb style */
+.ims-breadcrumb-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: gray;
+  cursor: pointer;
+}
+
+.ims-breadcrumb-current {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* "Home" */
+.ims-page-strip-home {
+  font-size: 16px;
+  font-weight: 100;
+}
+
+/* > */
+.ims-page-strip-arrow {
+  font-size: 16px;
+  color: gray;
+  font-weight: 100;
+}
+
+/* "Dashboard" in breadcrumb */
+.ims-page-strip-current {
+  font-size: 16px;
+  font-weight: 100;
+  color: var(--ims-secondary);
+}
+
+/* Breadcrumb hover */
+.ims-breadcrumb-link:hover {
+  text-decoration: underline;
+  color: var(--ims-secondary);
+}
+
+/* Main content */
+.ims-dashboard-content {
+  flex: 1;
+  padding: 16px 20px;
+  background: var(--ims-primary);
+  box-sizing: border-box;
+}
+
+/* Card grid */
+.ims-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+/* Individual module card */
+.ims-module-card {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid var(--ims-primary);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card header */
+.ims-module-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.ims-module-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Card body */
+.ims-module-body {
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Row inside card (link + buttons) */
+.ims-module-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Link on left */
+.ims-card-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ims-secondary);
+  cursor: pointer;
+}
+
+.ims-card-link:hover {
+  text-decoration: underline;
+}
+
+/* Buttons on right */
+.ims-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ims-card-btn {
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-weight: 500;
+}
+
+/* Add button */
+.ims-card-btn-add {
+  background: var(--ims-secondary);
+  color: #ffffff;
+  border-color: var(--ims-secondary);
+}
+
+.ims-card-btn-add:hover {
+  background: #006c8a;
+}
+
+/* Change button */
+.ims-card-btn-change {
+  background: #ffffff;
+  color: var(--ims-secondary);
+  border-color: var(--ims-secondary);
+}
+
+.ims-card-btn-change:hover {
+  background: var(--ims-primary);
+}
+
+.ims-module-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Icon bubble for each card */
+.ims-module-icon {
+  height: 32px;
+  width: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ims-primary); /* #D9D9D9 */
+  color: var(--ims-secondary); /* #0081A5 */
+  flex-shrink: 0;
+}
+
+.ims-module-icon svg {
+  font-size: 18px;
+}
+/* Base add button style */
+.ims-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+
+  background: var(--ims-secondary);
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(0, 129, 165, 0.25);
+  transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+}
+
+.ims-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+
+  background: #b91c1c;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(0, 129, 165, 0.25);
+  transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+}
+.ims-close-btn:hover {
+  background: #951a1a;
+}
+.ims-add-btn:hover {
+  background: #006c8a;
+  box-shadow: 0 4px 14px rgba(0, 129, 165, 0.4);
+}
+
+.ims-add-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgba(0, 129, 165, 0.35);
+}
+
+.ims-add-btn:focus-visible {
+  outline: 2px solid #004b5f;
+  outline-offset: 2px;
+}
+
+/* Icon styling */
+.ims-add-btn-icon {
+  font-size: 16px; /* as requested */
+}
+
+.ims-page-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* left group + right button */
+  gap: 16px;
+}
+
+/* Left side: title + breadcrumb inline */
+.ims-page-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ims-page-strip-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ims-page-strip-divider {
+  opacity: 0.6;
+}
+
+.ims-page-strip-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ims-avatar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  padding: 0;
+  background: var(--ims-secondary); /* or whatever your header bg is */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ims-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
+}
+
+.ims-avatar-icon {
+  width: 20px;
+  height: 20px;
+  color: #ffffff;
+}
+
+.ims-page-strip-home-arrow {
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  cursor: pointer;
+  font-size: 36px; /* icon size */
+  color: var(--ims-secondary);
+}

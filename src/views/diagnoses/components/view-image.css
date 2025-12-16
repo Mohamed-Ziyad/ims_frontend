@@ -1,0 +1,44 @@
+/* 6 columns header layout + description wider */
+.ims-view-meta-6 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.ims-view-meta-item-wide {
+  grid-column: 1 / -1; /* full width row for description */
+}
+
+.ims-view-meta-value-wrap {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  word-break: break-word;
+}
+
+/* Image selector tabs (breadcrumbs/buttons) */
+.ims-img-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ims-img-tab {
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.ims-img-tab:hover {
+  background: #f3f4f6;
+}
+
+.ims-img-tab.is-active {
+  border-color: var(--ims-secondary);
+  background: rgba(0, 129, 165, 0.08);
+}

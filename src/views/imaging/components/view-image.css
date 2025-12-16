@@ -1,0 +1,146 @@
+.ims-view-card {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  padding: 18px 20px;
+}
+
+.ims-view-header {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.ims-view-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.ims-view-meta {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ims-view-meta-item {
+  background: #f9fafb;
+  border: 1px solid #eef2f7;
+  border-radius: 6px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.ims-view-meta-label {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.ims-view-meta-value {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ✅ NO internal scroll in body */
+.ims-view-body {
+  padding: 10px 0 14px;
+}
+
+/* ✅ Viewer also no internal scroll */
+.ims-view-viewer {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  overflow: visible; /* important */
+}
+
+/* ✅ Show image completely (no crop). Height is natural (page scrolls). */
+.ims-view-img {
+  display: block;
+  width: 100%; /* fit container width */
+  height: auto; /* keep aspect ratio (full image visible) */
+  object-fit: contain;
+  background: #ffffff;
+}
+
+/* Fallback */
+.ims-view-placeholder {
+  padding: 22px;
+  text-align: center;
+}
+
+.ims-view-placeholder-title {
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.ims-view-muted {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.ims-view-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ims-secondary);
+  text-decoration: none;
+}
+
+.ims-view-link:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+.ims-view-footer {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ims-view-footer-end {
+  justify-content: flex-end; /* ✅ move footer items to end */
+}
+
+.ims-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #111827;
+}
+
+.ims-check input {
+  width: 16px;
+  height: 16px;
+}
+
+.ims-btn-secondary {
+  background: #f3f4f6;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+}
+
+.ims-btn-secondary:hover {
+  background: #e5e7eb;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .ims-view-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,182 @@
+:root {
+  --ims-primary: #d9d9d9; /* light grey */
+  --ims-secondary: #0081a5; /* blue/teal */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Page layout */
+.ims-login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: #ffffff; /* or var(--ims-primary) for grey bg */
+}
+
+/* Big IMS text */
+.ims-logo-text {
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ims-secondary);
+  margin-bottom: 32px;
+}
+
+/* Card */
+.ims-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px 28px 28px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--ims-primary);
+}
+
+.ims-welcome {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  color: #222222;
+}
+
+/* Form + fields */
+.ims-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ims-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Generic input (used for username and password input) */
+.ims-input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ims-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+/* Username focus style */
+.ims-input:focus {
+  border-color: var(--ims-secondary);
+  box-shadow: 0 0 0 1px rgba(0, 129, 165, 0.25);
+}
+
+/* Password container (outer wrapper for input + eye icon) */
+.ims-password-field {
+  display: flex;
+  border: 0;
+  flex-direction: row;
+  align-items: center;
+  border: 1px solid var(--ims-primary); /* same as username */
+  border-radius: 6px;
+  padding-right: 0;
+  background: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* When password input inside is focused, style outer border like username */
+.ims-password-field:focus-within {
+  border-color: var(--ims-secondary);
+  box-shadow: 0 0 0 1px rgba(0, 129, 165, 0.25);
+}
+
+/* Inner password input – remove its own border & shadow so we only see outer */
+.ims-input-password {
+  border: 0 !important;
+  box-shadow: none;
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  /* border: 1px solid var(--ims-primary); */
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+/* Also neutralise its focus so it doesn’t add inner glow */
+.ims-input-password:focus {
+  border: 0 !important;
+  box-shadow: none;
+}
+
+/* Eye icon button */
+.ims-toggle-btn {
+  height: 36px;
+  width: 36px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ims-secondary);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ims-toggle-btn:hover {
+  background: var(--ims-primary);
+}
+
+.ims-toggle-btn:active {
+  background: #c5c5c5;
+}
+
+/* Submit button */
+.ims-button {
+  margin-top: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--ims-secondary);
+  color: #ffffff;
+  transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+}
+
+.ims-button:hover {
+  background: #006c8a;
+  box-shadow: 0 4px 12px rgba(0, 129, 165, 0.4);
+}
+
+.ims-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgba(0, 129, 165, 0.35);
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  .ims-card {
+    padding: 20px 18px 22px;
+  }
+
+  .ims-welcome {
+    font-size: 16px;
+  }
+}
